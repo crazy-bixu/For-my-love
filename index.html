@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background-color: #fdf6e2;
+            overflow: hidden; font-family: sans-serif;
+        }
+        .slide {
+            display: none; width: 100%; height: 100%;
+            justify-content: center; align-items: center;
+            position: relative;
+        }
+        .active { display: flex; }
+        img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Base Button Styling */
+        .btn-overlay {
+            position: absolute;
+            cursor: pointer;
+            padding: 12px 26px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            font-weight: bold;
+            border: 2px solid #ffb7b2;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            z-index: 10;
+        }
+        .btn-overlay:hover {
+            transform: scale(1.05);
+        }
+
+        /* Landscape Left & Right Layouts */
+        .btn-left {
+            bottom: 20%;
+            left: 10%;
+        }
+        .btn-right {
+            bottom: 20%;
+            right: 10%;
+        }
+        /* Single button settings (Center bottom) */
+        .btn-center {
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .btn-center:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        #hateBtn {
+            transition: transform 0.1s ease;
+            white-space: nowrap;
+        }
+
+        /* --- POPUP STYLES (Rotate & Love) --- */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center; align-items: center;
+            z-index: 100;
+        }
+        /* Forced display for the initial rotate request */
+        #rotatePopup {
+            display: flex;
+        }
+        .popup-box {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 25px;
+            border: 3px solid #ffb7b2;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 75%;
+            animation: popIn 0.3s ease-out;
+        }
+        .popup-box h2 {
+            color: #d9534f;
+            margin-top: 0;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        .popup-close-btn {
+            margin-top: 15px;
+            padding: 10px 28px;
+            background: #ffb7b2;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Initial Screen Rotation & Fullscreen Request Popup -->
+    <div class="popup-overlay" id="rotatePopup">
+        <div class="popup-box">
+            <h2>Please rotate your phone for the best experience 🔄</h2>
+            <button class="popup-close-btn" onclick="enableFullScreen()">OK ❤️</button>
+        </div>
+    </div>
+
+    <!-- Slide 1: surprise -->
+    <div class="slide active">
+        <img src="https://i.postimg.cc/VkpdC51W/IMG-20260601-121839.jpg" alt="Surprise">
+        <!-- Ek button left aur ek right set kar diya -->
+        <button class="btn-overlay btn-left" style="background-color: #ffb7b2; color: white;" onclick="nextSlide(3)">yes ♡</button>
+        <button class="btn-overlay btn-right" style="background-color: #ff4d4d; color: white;" onclick="nextSlide(2)">NO!</button>
+    </div>
+
+    <!-- Slide 2: dare -->
+    <div class="slide">
+        <img src="https://i.postimg.cc/K8wRM4F7/IMG-20260601-121831.jpg" alt="Dare">
+        <button class="btn-overlay btn-left" style="background-color: #555; color: white;" onclick="nextSlide(1)">👈 Back</button>
+    </div>
+
+    <!-- Slide 3: sorry -->
+    <div class="slide">
+        <img src="https://i.postimg.cc/0yFbwrxY/IMG-20260601-121847.jpg" alt="Sorry">
+        <button class="btn-overlay btn-center" onclick="nextSlide(4)">👉 Next</button>
+    </div>
+
+    <!-- Slide 4: gift box unopened -->
+    <div class="slide">
+        <img src="https://i.postimg.cc/K8wRM4Fr/IMG-20260601-121855.jpg" alt="Gift Box Unopened">
+        <button class="btn-overlay btn-center" onclick="nextSlide(5)">👉 Open Gift</button>
+    </div>
+
+    <!-- Slide 5: gift box opened -->
+    <div class="slide">
+        <img src="https://i.postimg.cc/BQbRFSJm/Image2.jpg alt="Gift Box Opened">
+        <button class="btn-overlay btn-center" onclick="nextSlide(6)">👉 Next</button>
+    </div>
+
+    <!-- Slide 6: sunflower -->
+    <div class="slide">
+        <img src="https://i.postimg.cc/NjS5HLYN/IMG-20260601-121822.jpg" alt="Sunflower">
+        <!-- Landscape left-right setup for final buttons -->
+        <button class="btn-overlay btn-left" style="background-color: #ffb7b2; color: white;" onclick="showLovePopup()">I love you 😘</button>
+        <button class="btn-overlay btn-right" style="background-color: #ff4d4d; color: white;" id="hateBtn" onmouseover="moveHateButton()" onclick="moveHateButton()">I hate you 😠</button>
+    </div>
+
+    <!-- Custom Beautiful Love Popup Box -->
+    <div class="popup-overlay" id="lovePopup">
+        <div class="popup-box">
+            <h2>I want to apologize for joking about asking for your sis ID. I only did it because I knew you would definitely reply to that! 😁</h2>
+            <button class="popup-close-btn" onclick="closeLovePopup()">OK ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // Full screen trigger karne wala function
+        function enableFullScreen() {
+            document.getElementById('rotatePopup').style.display = 'none';
+            
+            let docElm = document.documentElement;
+            if (docElm.requestFullscreen) {
+                docElm.requestFullscreen();
+            } else if (docElm.mozRequestFullScreen) { /* Firefox */
+                docElm.mozRequestFullScreen();
+            } else if (docElm.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                docElm.webkitRequestFullscreen();
+            } else if (docElm.msRequestFullscreen) { /* IE/Edge */
+                docElm.msRequestFullscreen();
+            }
+        }
+
+        function nextSlide(slideNumber) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[slideNumber - 1].classList.add('active');
+        }
+
+        function showLovePopup() {
+            document.getElementById('lovePopup').style.display = 'flex';
+        }
+
+        function closeLovePopup() {
+            document.getElementById('lovePopup').style.display = 'none';
+        }
+
+        function moveHateButton() {
+            const hateBtn = document.getElementById('hateBtn');
+            // Random bounds adjusted to prevent drifting off horizontal screens
+            const x = Math.random() * 100 - 50;
+            const y = Math.random() * 100 - 50;
+            hateBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+    </script>
+</body>
+</html>
